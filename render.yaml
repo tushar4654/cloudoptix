@@ -1,0 +1,31 @@
+# Render.com deployment config
+# Deploy the Express backend as a free Web Service
+
+services:
+  - type: web
+    runtime: node
+    name: cloudoptix-api
+    repo: https://github.com/kalash33/cloudoptix.git
+    branch: main
+    region: oregon
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && npx tsx src/index.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5001
+      - key: MONGODB_URI
+        sync: false  # Set manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+    healthCheckPath: /health
